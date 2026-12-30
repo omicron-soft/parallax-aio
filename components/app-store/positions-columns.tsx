@@ -5,12 +5,12 @@
 export function PositionsColumns() {
   return (
     <colgroup>
-      <col className="w-[22%]" />
+      <col className="w-[21%]" />
       <col className="w-[9%]" />
       <col className="w-[8%]" />
       <col className="w-[10%]" />
-      <col className="w-[36%]" />
-      <col className="w-[15%]" />
+      <col className="w-[38%]" />
+      <col className="w-[14%]" />
     </colgroup>
   );
 }

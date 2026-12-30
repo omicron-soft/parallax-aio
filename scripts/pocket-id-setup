@@ -1,0 +1,73 @@
+#!/bin/sh
+# Connects Parallax to the optional Pocket ID of docker-compose.yml, for installs
+# without their own sign-in provider. Run it from the repository's root:
+#
+#   scripts/pocket-id-setup
+#
+# It creates the keys Pocket ID needs (first run only), starts Pocket ID, creates
+# the OIDC client "Parallax", writes the OIDC_* settings into .env and starts
+# Parallax. On a new Pocket ID it then sends you to its first-run page, where you
+# create your account with a passkey. The client secret goes into .env and is not
+# printed. Needs docker compose, curl and openssl. Safe to run again: it keeps a
+# client that still exists.
+set -eu
+ENV=.env
+[ -f "$ENV" ] || { echo "no .env here: cp .env.example .env first" >&2; exit 1; }
+
+get() { sed -n "s/^$1=//p" "$ENV" | tail -n 1; }
+put() { # put NAME VALUE: replace or append a line of .env
+  if grep -q "^$1=" "$ENV"; then
+    tmp=$(mktemp); grep -v "^$1=" "$ENV" > "$tmp"; cat "$tmp" > "$ENV"; rm -f "$tmp"
+  fi
+  printf '%s=%s\n' "$1" "$2" >> "$ENV"
+}
+json() { grep -o "\"$1\":\"[^\"]*\"" | head -n 1 | sed "s/^\"$1\":\"//; s/\"\$//"; }
+
+[ -n "$(get POCKET_ID_ENCRYPTION_KEY)" ] || put POCKET_ID_ENCRYPTION_KEY "$(openssl rand -hex 32)"
+[ -n "$(get POCKET_ID_API_KEY)" ] || put POCKET_ID_API_KEY "$(openssl rand -hex 24)"
+# Plain `docker compose up -d` starts Pocket ID too from now on.
+[ -n "$(get COMPOSE_PROFILES)" ] || put COMPOSE_PROFILES pocket-id
+PORT=$(get POCKET_ID_PORT); PORT=${PORT:-1411}
+ISSUER="http://pocket-id.localhost:$PORT"
+API="http://127.0.0.1:$PORT/api"
+KEY=$(get POCKET_ID_API_KEY)
+APP=$(get NEXTAUTH_URL); APP=${APP:-http://localhost:3000}
+
+docker compose up -d pocket-id
+printf 'Waiting for Pocket ID'
+i=0
+until curl -fsS "http://127.0.0.1:$PORT/.well-known/openid-configuration" >/dev/null 2>&1; do
+  i=$((i + 1)); [ "$i" -lt 60 ] || { echo; echo "Pocket ID did not start: docker compose logs pocket-id" >&2; exit 1; }
+  printf '.'; sleep 2
+done
+echo
+
+call() { # call METHOD PATH [JSON]
+  curl -fsS -X "$1" -H "X-API-Key: $KEY" -H "Content-Type: application/json" ${3:+-d "$3"} "$API$2"
+}
+
+CLIENT=$(get OIDC_CLIENT_ID)
+if [ "$(get OIDC_ISSUER)" = "$ISSUER" ] && [ -n "$CLIENT" ] && call GET "/oidc/clients/$CLIENT" >/dev/null 2>&1; then
+  echo "OIDC client already in .env and in Pocket ID: kept."
+else
+  CLIENT=$(call POST /oidc/clients "{\"name\":\"Parallax\",\"callbackURLs\":[\"$APP/api/auth/callback/oidc\"],\"isPublic\":false,\"pkceEnabled\":true}" | json id)
+  SECRET=$(call POST "/oidc/clients/$CLIENT/secrets" | json secret)
+  [ -n "$CLIENT" ] && [ -n "$SECRET" ] || { echo "could not create the OIDC client" >&2; exit 1; }
+  put OIDC_ISSUER "$ISSUER"
+  put OIDC_CLIENT_ID "$CLIENT"
+  put OIDC_CLIENT_SECRET "$SECRET"
+  put OIDC_NAME "Pocket ID"
+  echo "OIDC client \"Parallax\" created; its settings are in .env."
+fi
+
+docker compose up -d
+
+echo
+# Pocket ID lists a hidden user for its API key; any other user means the first run is done.
+if call GET "/users" | grep -o '"username":"[^"]*"' | grep -qv '"username":"static-api-user'; then
+  echo "Done. Open $APP and choose \"Continue with Pocket ID\"."
+else
+  echo "Done. Two steps in your browser:"
+  echo "  1. $ISSUER/setup  create your Pocket ID account and its passkey"
+  echo "  2. $APP  choose \"Continue with Pocket ID\""
+fi

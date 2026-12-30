@@ -146,9 +146,9 @@ export default async function AppStoreSubjectPage({ params, searchParams }: Prop
           <TableHead>
             <tr>
               <TableHeaderCell>Query</TableHeaderCell>
-              <TableHeaderCell align="right">Our position</TableHeaderCell>
+              <TableHeaderCell align="right" className="whitespace-normal">Our position</TableHeaderCell>
               <TableHeaderCell align="right">Results</TableHeaderCell>
-              <TableHeaderCell align="right">≈ Searches a day</TableHeaderCell>
+              <TableHeaderCell align="right" className="whitespace-normal">≈ Searches a day</TableHeaderCell>
               <TableHeaderCell>First ten</TableHeaderCell>
               <TableHeaderCell>New in top 10</TableHeaderCell>
             </tr>
@@ -173,13 +173,13 @@ export default async function AppStoreSubjectPage({ params, searchParams }: Prop
                   />
                 </TableCell>
                 <TableCell>
-                  {q.leaders.length ? <AppMarks className="flex-wrap" marks={marksOf(q.leaders, subject, country)} counts={seen} of={`${queries.length} queries`} /> : <span className="text-muted-foreground">No results</span>}
+                  {q.leaders.length ? <AppMarks dense className="flex-wrap" marks={marksOf(q.leaders, subject, country)} counts={seen} of={`${queries.length} queries`} /> : <span className="text-muted-foreground">No results</span>}
                 </TableCell>
                 <TableCell>
                   {q.newInTop10 === null ? (
                     <span className="text-muted-foreground" title={NO_EARLIER.title}>{NO_EARLIER.label}</span>
                   ) : q.newInTop10.length ? (
-                    <AppMarks className="flex-wrap" marks={marksOf(q.newInTop10, subject, country)} counts={seen} of={`${queries.length} queries`} />
+                    <AppMarks dense className="flex-wrap" marks={marksOf(q.newInTop10, subject, country)} counts={seen} of={`${queries.length} queries`} />
                   ) : (
                     <span className="text-muted-foreground">None</span>
                   )}

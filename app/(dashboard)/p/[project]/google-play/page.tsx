@@ -133,9 +133,9 @@ export default async function GooglePlayPage({ params, searchParams }: Props) {
                 <TableHead>
                   <tr>
                     <TableHeaderCell>Query</TableHeaderCell>
-                    <TableHeaderCell align="right">Our position</TableHeaderCell>
+                    <TableHeaderCell align="right" className="whitespace-normal">Our position</TableHeaderCell>
                     <TableHeaderCell align="right">Results</TableHeaderCell>
-                    <TableHeaderCell align="right">≈ Searches a day</TableHeaderCell>
+                    <TableHeaderCell align="right" className="whitespace-normal">≈ Searches a day</TableHeaderCell>
                     <TableHeaderCell>First ten</TableHeaderCell>
                     <TableHeaderCell>New in top 10</TableHeaderCell>
                   </tr>
@@ -160,13 +160,13 @@ export default async function GooglePlayPage({ params, searchParams }: Props) {
                         />
                       </TableCell>
                       <TableCell>
-                        <AppMarks className="flex-wrap" marks={playMarks(q.leaders, country, project.id)} counts={seen} of={`${searches.length} queries`} />
+                        <AppMarks dense className="flex-wrap" marks={playMarks(q.leaders, country, project.id)} counts={seen} of={`${searches.length} queries`} />
                       </TableCell>
                       <TableCell>
                         {q.newInTop10 === null ? (
                           <span className="text-muted-foreground" title={NO_EARLIER.title}>{NO_EARLIER.label}</span>
                         ) : q.newInTop10.length ? (
-                          <AppMarks className="flex-wrap" marks={playMarks(q.newInTop10, country, project.id)} counts={seen} of={`${searches.length} queries`} />
+                          <AppMarks dense className="flex-wrap" marks={playMarks(q.newInTop10, country, project.id)} counts={seen} of={`${searches.length} queries`} />
                         ) : (
                           <span className="text-muted-foreground">None</span>
                         )}

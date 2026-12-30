@@ -8,7 +8,8 @@ export type Mark = { id: string; name: string; icon: string | null; href: string
  * One app as a small icon, named on hover. `data-app` lets HighlightApps find every
  * appearance of the same app in the table. Without an icon: the first letter.
  */
-export function AppMark({ mark, note, size = 28 }: { mark: Mark; note?: string; size?: number }) {
+/** dense: 24 px below a 1400 px window and 28 px above, so ten icons fit one line of the Positions table down to 1200 px. */
+export function AppMark({ mark, note, size = 28, dense = false }: { mark: Mark; note?: string; size?: number; dense?: boolean }) {
   const label = note ? `${mark.name} · ${note}` : mark.name;
   return (
     <a
@@ -17,8 +18,11 @@ export function AppMark({ mark, note, size = 28 }: { mark: Mark; note?: string; 
       title={label}
       aria-label={label}
       {...(mark.external ? { target: "_blank", rel: "noreferrer" } : {})}
-      className="inline-flex shrink-0 rounded-[7px] ring-offset-2 ring-offset-surface-panel transition-[opacity,box-shadow] duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
-      style={{ width: size, height: size }}
+      className={cn(
+        "inline-flex shrink-0 rounded-[7px] ring-offset-2 ring-offset-surface-panel transition-[opacity,box-shadow] duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500",
+        dense && "size-6 min-[1400px]:size-7",
+      )}
+      style={dense ? undefined : { width: size, height: size }}
     >
       {mark.icon ? (
         // eslint-disable-next-line @next/next/no-img-element -- remote store icons
@@ -33,12 +37,12 @@ export function AppMark({ mark, note, size = 28 }: { mark: Mark; note?: string; 
 }
 
 /** A row of app icons; `counts` adds how many rows of the table each app is in to its name on hover. */
-export function AppMarks({ marks, counts, of, className }: { marks: Mark[]; counts?: Map<string, number>; of?: string; className?: string }) {
+export function AppMarks({ marks, counts, of, className, dense = false }: { marks: Mark[]; counts?: Map<string, number>; of?: string; className?: string; dense?: boolean }) {
   return (
-    <span className={cn("flex items-center gap-1.5", className)}>
+    <span className={cn("flex items-center", dense ? "gap-1 min-[1400px]:gap-1.5" : "gap-1.5", className)}>
       {marks.map((m) => {
         const n = counts?.get(m.id);
-        return <AppMark key={m.id} mark={m} note={n && of ? `in ${n} of ${of}` : undefined} />;
+        return <AppMark key={m.id} mark={m} dense={dense} note={n && of ? `in ${n} of ${of}` : undefined} />;
       })}
     </span>
   );

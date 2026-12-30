@@ -1,4 +1,5 @@
-# Parallax on one host: the app, the worker, the store collector and Postgres.
+# Parallax on one host: the app, the worker, the store collector and Postgres, and
+# Pocket ID as an optional sign-in provider (--profile pocket-id).
 #   cp .env.example .env   # then fill in the sign-in and secrets
 #   docker compose up -d --build
 # Open NEXTAUTH_URL (http://localhost:3000 by default) and create a project.
@@ -94,6 +95,30 @@ services:
     environment:
       DATABASE_URL: *database-url
 
+  # Optional: a sign-in provider for installs without one. Pocket ID signs people in
+  # with passkeys. Start it with the profile, then run scripts/pocket-id-setup:
+  #   docker compose --profile pocket-id up -d
+  # Browsers and the app both reach it as http://pocket-id.localhost:<port>: browsers
+  # resolve *.localhost to this machine, and the alias below resolves it inside Docker.
+  pocket-id:
+    profiles: ["pocket-id"]
+    image: ${POCKET_ID_IMAGE:-ghcr.io/pocket-id/pocket-id:v2.19.3}
+    restart: always
+    ports:
+      - "127.0.0.1:${POCKET_ID_PORT:-1411}:${POCKET_ID_PORT:-1411}"
+    environment:
+      APP_URL: http://pocket-id.localhost:${POCKET_ID_PORT:-1411}
+      PORT: ${POCKET_ID_PORT:-1411}
+      ENCRYPTION_KEY: ${POCKET_ID_ENCRYPTION_KEY:-}
+      STATIC_API_KEY: ${POCKET_ID_API_KEY:-}
+      ANALYTICS_DISABLED: "true"
+      VERSION_CHECK_DISABLED: "true"
+    volumes:
+      - pocket_id_data:/app/data
+    networks:
+      default:
+        aliases: ["pocket-id.localhost"]
+
   db:
     image: postgres:16-alpine
     restart: always
@@ -116,3 +141,4 @@ services:
 
 volumes:
   db_data:
+  pocket_id_data:

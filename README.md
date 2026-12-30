@@ -78,14 +78,26 @@ What you copy is a complete Next.js and PostgreSQL application with a store coll
 ```bash
 git clone https://github.com/omicron-soft/parallax-aio.git parallax && cd parallax
 cp .env.example .env
-# In .env set: NEXTAUTH_URL, NEXTAUTH_SECRET (openssl rand -hex 32),
-# OIDC_ISSUER, OIDC_CLIENT_ID, OIDC_CLIENT_SECRET, POSTGRES_PASSWORD, PARALLAX_REVIEW_SALT
+# In .env set NEXTAUTH_SECRET (openssl rand -hex 32), POSTGRES_PASSWORD and PARALLAX_REVIEW_SALT.
+```
+
+Then pick how people sign in.
+
+**No sign-in provider yet?** Parallax brings [Pocket ID](https://pocket-id.org), which signs people in with passkeys:
+
+```bash
+scripts/pocket-id-setup
+```
+
+It starts everything, Pocket ID included, connects Parallax to it and fills in `.env`. Then open `http://pocket-id.localhost:1411/setup`, create your account with a passkey, open `http://localhost:3000` and choose **Continue with Pocket ID**.
+
+**Have one already** (Keycloak, Authentik, Authelia, Zitadel, your own Pocket ID)? Register a client with the redirect URL `<NEXTAUTH_URL>/api/auth/callback/oidc`, put `OIDC_ISSUER`, `OIDC_CLIENT_ID` and `OIDC_CLIENT_SECRET` in `.env`, and start:
+
+```bash
 docker compose up -d --build
 ```
 
-1. In your OpenID Connect provider (Pocket ID, Keycloak, Authentik, Authelia, Zitadel and others), register a client with the redirect URL `<NEXTAUTH_URL>/api/auth/callback/oidc`.
-2. Open `NEXTAUTH_URL`, sign in and create a project.
-3. The collector container reads the stores every 10 minutes. New keywords and newly followed apps are collected within that time, and the rest once a day.
+Sign in and create a project. The collector container reads the stores every 10 minutes. New keywords and newly followed apps are collected within that time, and the rest once a day.
 
 | Optional | Setting |
 |---|---|
