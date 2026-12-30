@@ -3,3 +3,16 @@
 AGENTS.local.md export-ignore
 # and upstream's GitHub workflows, which would publish images and run CI from the copy.
 .github/workflows export-ignore
+# and upstream's own planning notes, changelog and screenshots: they describe crawlseo, not Parallax.
+PLAN.md export-ignore
+PLAN-V2.md export-ignore
+PLAN-V3.md export-ignore
+RESEARCH.md export-ignore
+crawlseo-prd.md export-ignore
+CHANGELOG.md export-ignore
+docs/brand/crawlseo-lockup-on-dark.svg export-ignore
+docs/screenshots/audit.png export-ignore
+docs/screenshots/dashboard.png export-ignore
+docs/screenshots/google-ai-card.png export-ignore
+docs/screenshots/keywords.png export-ignore
+docs/screenshots/mcp.png export-ignore

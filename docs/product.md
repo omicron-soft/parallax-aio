@@ -20,7 +20,7 @@ The rules it keeps are in [Principles](principles.md).
 | Performance | Visibility of your app and of each competitor across keywords and countries |
 | Competitors | Apps that rank for your keywords, followed automatically or by hand: versions, ratings, reviews, installs (Google Play) and recent changes |
 | App cards | One page per app, in each store, with its positions, estimate and the same app in the other store |
-| Web | crawlseo's Search Console analytics, site crawler, Core Web Vitals, alerts and read-only MCP |
+| Websites | Search Console analytics, a site crawler, Core Web Vitals, alerts and a read-only MCP server ([websites](websites.md)) |
 
 ## What it does not do (yet)
 

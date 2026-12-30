@@ -1,18 +1,18 @@
-# CrawlSEO Development Guide
+# Parallax development guide
 
 ## Quick Start
 
 ### Prerequisites
 - Node.js 20+
 - Docker & Docker Compose (for PostgreSQL)
-- Google OAuth credentials (from Google Cloud Console)
+- An OpenID Connect provider for sign-in (Google OAuth credentials only to connect Search Console)
 
 ### Setup
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/crawlseo/crawlseo.git
-   cd crawlseo
+   git clone https://github.com/omicron-soft/parallax-aio.git parallax
+   cd parallax
    ```
 
 2. **Install dependencies**
@@ -113,7 +113,7 @@ docker compose up -d db
 
 **View database:**
 ```bash
-docker compose exec db psql -U crawlseo -d crawlseo
+docker compose exec db psql -U parallax -d parallax
 ```
 
 ### Prisma Commands
@@ -156,7 +156,7 @@ Search Console either anonymises or does not expose at all.
    the site.
 2. **Settings → API Access → API Key → Generate**. One key covers every verified
    site on the account, and generating a new one invalidates the old.
-3. In CrawlSEO, open **Settings** (the user menu at the bottom of the sidebar),
+3. In Parallax, open **Settings** (the user menu at the bottom of the sidebar),
    then **Connections → Bing Webmaster Tools → Connect**, paste the key and
    save. The key is stored for your account and used by every site. **Test
    connection** calls `GetUserSites`, which costs nothing and needs no site; on

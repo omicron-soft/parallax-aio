@@ -103,7 +103,7 @@
 
 ### Navigation & Layout ✅
 - [ ] **Header layout**
-  - [ ] Logo + "CrawlSEO" text visible
+  - [ ] Logo + "Parallax" text visible
   - [ ] User email shown
   - [ ] Sign Out button present
   - [ ] All elements aligned properly

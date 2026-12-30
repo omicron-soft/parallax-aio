@@ -15,7 +15,7 @@ What Parallax holds to, at three levels. They are listed from the most general t
 ### What Parallax is
 
 - **One app for the marketing of all your products.** A project is one product, with its App Store app, its Google Play package, its countries, its keywords and its websites. One install serves every project (owner, 2026-12-28).
-- **A fork of crawlseo, kept close to it.** Parallax builds on crawlseo (MIT) for Search Console, crawling and Core Web Vitals. It does not use Grafana and does not start from nothing. Upstream changes stay mergeable, and upstream's design system stays (owner, 2026-12-28).
+- **The web side builds on crawlseo, kept close to it.** Parallax builds on crawlseo (MIT) for Search Console, crawling and Core Web Vitals. It does not use Grafana and does not start from nothing. Upstream changes stay mergeable, and upstream's design system stays (owner, 2026-12-28).
 - **Store intelligence for your own products, not a data business.** Parallax does for a few products of your own what commercial store-intelligence tools do: positions, competitors, keywords, estimates. It does not resell data and is not built to scrape at scale (owner, 2026-12-29).
 - **Open source, no install inside the code.** Nothing of one install lives in code, docs or fixtures: no hosts, addresses, people, products or queries. Settings come from the environment or from the app's own settings. Test data uses made-up names (owner, 2026-12-29).
 - **Public copy refreshed at every release.** The public repository holds each release's tree, without the working history (owner, 2026-12-30).
@@ -63,7 +63,7 @@ The app and its documents say plainly what Parallax does not know.
 
 ## Engineering recommendations
 
-The general recommendations are the factory's `engineering-principles` skill. The ones that matter most here are: keep it simple, share a concept once a second consumer needs it, a functional core inside an imperative shell, and layout by domain. A line below wins over a general one.
+The general recommendations are the factory's `engineering-principles` skill, for those who use Rational Trains. Without it, the ones that matter most here are: keep it simple, share a concept once a second consumer needs it, a functional core inside an imperative shell, and layout by domain. A line below wins over a general one.
 
 ### Layout and layers
 

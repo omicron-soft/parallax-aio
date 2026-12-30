@@ -1,6 +1,6 @@
 # Parallax: working agreements
 
-Parallax is a self-hosted marketing control center, a fork of [crawlseo](https://github.com/crawlseo/crawlseo) (MIT). Remote `upstream` is crawlseo. Keep upstream's design system (docs/design/system.md): IconMCP icons only, colours only from app/globals.css, one component per job.
+Parallax is a self-hosted marketing control center for apps and websites. Its web side comes from [crawlseo](https://github.com/crawlseo/crawlseo) (MIT), remote `upstream`. Keep upstream's design system (docs/design/system.md): IconMCP icons only, colours only from app/globals.css, one component per job.
 
 - English for code, docs and commits.
 - No values of a particular install in code, docs or fixtures: hosts, addresses, people, products, queries. Settings come from the environment (`.env.example`) or the app's own settings; test fixtures use made-up names.
