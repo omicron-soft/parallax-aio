@@ -1,0 +1,33 @@
+#!/bin/bash
+# Refreshes a checkout of the public copy from a commit of this repository:
+#   scripts/export-public <public-checkout> [commit, default HEAD]
+# The public copy gets the tree only, no history: one commit per export, named
+# after the source commit. Paths marked export-ignore in .gitattributes stay out.
+# Before committing it runs gitleaks on the tree and, when PARALLAX_EXPORT_DENYLIST
+# names a file of words (one per line, kept outside this repository), fails on any
+# of them. It never pushes: review the commit, then push it yourself.
+set -euo pipefail
+DEST=${1:?usage: scripts/export-public <public-checkout> [commit]}
+REV=${2:-HEAD}
+cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
+SHA=$(git rev-parse --short=12 "$REV^{commit}")
+[ -d "$DEST/.git" ] || { echo "$DEST is not a git checkout" >&2; exit 1; }
+[ -z "$(git -C "$DEST" status --porcelain)" ] || { echo "$DEST has uncommitted changes" >&2; exit 1; }
+
+TREE=$(mktemp -d); trap 'rm -rf "$TREE"' EXIT
+git archive --worktree-attributes "$REV" | tar -x -C "$TREE"
+
+command -v gitleaks >/dev/null || { echo "gitleaks is needed" >&2; exit 1; }
+gitleaks dir --no-banner --redact "$TREE" >&2 || { echo "gitleaks found something: nothing exported" >&2; exit 1; }
+if [ -n "${PARALLAX_EXPORT_DENYLIST:-}" ]; then
+  # The C locale: case-insensitive matching of thousands of words is slow in UTF-8.
+  if LC_ALL=C grep -r -n -i -I -w -F -f "$PARALLAX_EXPORT_DENYLIST" "$TREE" >&2; then
+    echo "words from the denylist above: nothing exported" >&2; exit 1
+  fi
+fi
+
+rsync -a --delete --exclude .git "$TREE/" "$DEST/"
+git -C "$DEST" add -A
+if git -C "$DEST" diff --cached --quiet; then echo "no changes since the last export"; exit 0; fi
+git -C "$DEST" commit -q -m "Parallax $(git show -s --format=%cs "$REV") ($SHA)"
+git -C "$DEST" log --oneline -1

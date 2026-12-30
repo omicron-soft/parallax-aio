@@ -1,0 +1,16 @@
+Parallax
+Copyright (c) 2026 the Parallax contributors
+
+Parallax is a fork of crawlseo (https://github.com/crawlseo/crawlseo),
+Copyright (c) 2026 crawlseo, released under the MIT License. LICENSE keeps
+crawlseo's notice; Parallax's own changes are released under the same licence.
+
+Parallax includes:
+
+- IconMCP icons (https://iconmcp.com), MIT, Copyright (c) 2026 UI8,
+  vendored in components/icons (notice in components/icons/LICENSE).
+- Country flags from country-flag-icons
+  (https://gitlab.com/catamphetamine/country-flag-icons), MIT, in public/flags
+  (notice in public/flags/LICENSE).
+
+Third-party packages installed by npm keep their own licences.

@@ -1,0 +1,12 @@
+#!/bin/bash
+# Builds the Parallax image from a clean checkout of this repository and prints
+# its tag, parallax:<12-character commit>. Set DOCKER_BUILDKIT=0 on a host
+# without buildx (see Dockerfile).
+set -euo pipefail
+cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
+[ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "commit your changes first" >&2; exit 1; }
+TAG="${IMAGE_NAME:-parallax}:$(git rev-parse --short=12 HEAD)"
+if ! docker image inspect "$TAG" >/dev/null 2>&1; then
+  docker build -q -t "$TAG" . >/dev/null
+fi
+echo "$TAG"

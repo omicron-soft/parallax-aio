@@ -1,0 +1,12 @@
+{
+  "subject": "my-app",
+  "name": "My App",
+  "ownAppId": null,
+  "countries": ["us", "gb"],
+  "competitors": { "autoPerCountry": 10, "manual": [] },
+  "queries": [
+    { "term": "habit tracker" },
+    { "term": "daily planner" },
+    { "term": "to do list", "countries": ["gb"] }
+  ]
+}

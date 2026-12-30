@@ -1,0 +1,16 @@
+#!/bin/bash
+# One collector run: `parallax-collect` collects what is due (the weekly research included), `parallax-collect report` prints a summary.
+# Settings: ~/.config/parallax/collector.env (or the file PARALLAX_ENV names). Bash reads it with every
+# variable exported, so a value may come from a command, e.g. a secrets manager:
+#   PGPASSWORD=$(pass show parallax/db)
+# Needed: DATABASE_URL (with PGPASSWORD unless the URL holds the password) and PARALLAX_REVIEW_SALT
+# (reviewers' names are kept only as a salted hash, src/competitors.js).
+# Optional: PARALLAX_LLM_URL, PARALLAX_LLM_KEY, PARALLAX_LLM_MODEL, PARALLAX_LLM_HOST for keyword ideas;
+# PARALLAX_PLAY_SEARCH, PARALLAX_CHROME_PATH, PARALLAX_BROWSER_PROFILE for Google Play search (README);
+# PARALLAX_COLLECTOR_CONFIG, default ~/.config/parallax/app-store.json.
+set -euo pipefail
+ENV_FILE="${PARALLAX_ENV:-$HOME/.config/parallax/collector.env}"
+[ -r "$ENV_FILE" ] || { echo "parallax-collect: no settings in $ENV_FILE" >&2; exit 1; }
+set -a; . "$ENV_FILE"; set +a
+export PARALLAX_COLLECTOR_CONFIG="${PARALLAX_COLLECTOR_CONFIG:-$HOME/.config/parallax/app-store.json}"
+exec node "${PARALLAX_COLLECTOR_HOME:-$HOME/.local/lib/parallax-collector}/src/cli.js" "${1:-collect}"

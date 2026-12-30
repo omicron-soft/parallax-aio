@@ -1,0 +1,8 @@
+# gitleaks rules for this repository: the defaults, less obvious test values.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Made-up secrets in tests"
+regexTarget = "match"
+regexes = ['''0123456789abcdef0123''']

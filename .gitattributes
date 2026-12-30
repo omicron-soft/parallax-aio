@@ -1,0 +1,5 @@
+# Left out of the public copy by scripts/export-public:
+# notes for one install,
+AGENTS.local.md export-ignore
+# and upstream's GitHub workflows, which would publish images and run CI from the copy.
+.github/workflows export-ignore

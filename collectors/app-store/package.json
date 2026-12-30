@@ -1,0 +1,19 @@
+{
+  "name": "parallax",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "collect": "node src/cli.js collect",
+    "report": "node src/cli.js report",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "pg": "^8.23.1",
+    "playwright-core": "^1.55.1"
+  }
+}

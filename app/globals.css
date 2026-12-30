@@ -1,0 +1,534 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * Design tokens. One layer, light theme only, taken from crawlseo.cloud
+ * (crawlseo-web docs/tokens.md). The raw values live in :root; Tailwind
+ * utilities and the shadcn names (bg-primary, text-muted-foreground, ...)
+ * point at them, so a colour is changed in one place. How to use them, with
+ * do and don't: docs/design/system.md.
+ *
+ * Some values differ from the site so app text keeps its contrast on the
+ * grey surfaces the app has and the site does not: muted text is #616C75
+ * (site #6C7780, 4.2:1 on #F5F5F5), success text is #137A40 (site #168346,
+ * 4.3:1 on #E7F6EC), the primary button is #DE310B (site #E8330C, 4.28:1
+ * with white) and warning text is #92580A (was #A16207).
+ */
+
+@theme inline {
+  /* Surfaces, back to front: the tinted app background, the sidebar, white panels, insets inside a panel, hover */
+  --color-surface-app: var(--surface-app);
+  --color-surface-sidebar: var(--surface-sidebar);
+  --color-surface-panel: var(--surface-panel);
+  --color-surface-inset: var(--surface-inset);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-active: var(--surface-active);
+
+  /* Surfaces and text */
+  --color-bg: var(--bg);
+  --color-bg-soft: var(--bg-soft);
+  --color-bg-section: var(--bg-section);
+  --color-text: var(--text);
+  --color-text-strong: var(--text-strong);
+  --color-text-muted: var(--text-muted);
+  --color-text-soft: var(--text-soft);
+  --color-text-faint: var(--text-faint);
+  --color-line-strong: var(--line-strong);
+  --color-border-soft: var(--border-soft);
+
+  /* Accent scale (vermilion) */
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-300: var(--brand-300);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-800: var(--brand-800);
+  --color-brand-900: var(--brand-900);
+  --color-brand-950: var(--brand-950);
+
+  /* Ink surface: the CTA card of crawlseo.cloud (a card style, not a theme) */
+  --color-ink: var(--ink);
+  --color-overlay: var(--overlay);
+  --color-ink-text: var(--ink-text);
+  --color-ink-lead: var(--ink-lead);
+
+  /* Buttons */
+  --color-button-primary: var(--button-primary);
+  --color-button-primary-hover: var(--button-primary-hover);
+  --color-button-secondary: var(--button-secondary);
+  --color-button-secondary-hover: var(--button-secondary-hover);
+
+  /* States */
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+
+  /* shadcn names, mapped onto the tokens above */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+
+  /* Type: Inter for UI and text; Geist Mono for numbers, domains, URLs and code, and uppercase for small meta labels only */
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --tracking-label: 0.06em;
+
+  /* Type scale: text-meta ... text-stat. Each step has its own line height. */
+  --text-meta: 11px;
+  --text-meta--line-height: 16px;
+  --text-caption: 12px;
+  --text-caption--line-height: 18px;
+  --text-small: 13px;
+  --text-small--line-height: 20px;
+  --text-body: 14px;
+  --text-body--line-height: 22px;
+  --text-section: 15px;
+  --text-section--line-height: 22px;
+  --text-title: 18px;
+  --text-title--line-height: 26px;
+  --text-title--letter-spacing: -0.015em;
+  --text-page: 24px;
+  --text-page--line-height: 32px;
+  --text-page--letter-spacing: -0.025em;
+  --text-stat: 28px;
+  --text-stat--line-height: 34px;
+  --text-stat--letter-spacing: -0.02em;
+
+  /* Spacing: the Tailwind 4px scale, plus three named steps used by every page */
+  --spacing-card: 20px; /* padding inside a panel */
+  --spacing-stack: 12px; /* between items inside a panel */
+  --spacing-section: 24px; /* between sections of a page */
+
+  /* Page width: one centred column on every page */
+  --container-page: 100%;
+  --container-narrow: 820px; /* a one-task page, such as a set-up form */
+  --container-copy: 760px; /* not "prose": Tailwind already has max-w-prose (65ch) */
+
+  /* Radius: 6px for buttons, inputs, chips and nav items; 12px for cards; 16px for dialogs */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 6px;
+  --radius-xl: 12px;
+  --radius-2xl: 12px;
+  --radius-3xl: 16px;
+
+  --shadow-atom-1: var(--shadow-1);
+  --shadow-atom-2: var(--shadow-2);
+  --shadow-atom-3: var(--shadow-3);
+}
+
+/*
+ * Fonts. The faces are self-hosted by app/fonts.ts. The fallbacks are Arial
+ * scaled to each font's metrics (the values next/font/google generated), so
+ * text does not shift when the font arrives.
+ */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial");
+  ascent-override: 90.44%;
+  descent-override: 22.52%;
+  line-gap-override: 0%;
+  size-adjust: 107.12%;
+}
+
+@font-face {
+  font-family: "Geist Mono Fallback";
+  src: local("Arial");
+  ascent-override: 74.67%;
+  descent-override: 21.92%;
+  line-gap-override: 0%;
+  size-adjust: 134.59%;
+}
+
+:root {
+  color-scheme: light;
+
+  --font-inter: "Inter", "Inter Fallback";
+  --font-geist-mono: "Geist Mono", "Geist Mono Fallback";
+
+  /* Surfaces. The app background is tinted so white panels and the white sidebar read as their own layers. */
+  --surface-app: #f6f6f7;
+  --surface-sidebar: #ffffff;
+  --surface-panel: #ffffff;
+  --surface-inset: #f6f6f7;
+  --surface-hover: #f2f2f4;
+  --surface-active: #ececef;
+
+  --bg: #ffffff;
+  --bg-soft: #fafafa;
+  --bg-section: #f5f5f5;
+  --text: #29363d;
+  --text-strong: #0a0a0a;
+  --text-muted: #616c75;
+  --text-soft: #8b9296;
+  --text-faint: #aab1b5;
+  --border-color: #e5e5e7;
+  --border-soft: #efeff1;
+  --line-strong: #d4d4d8;
+
+  --brand-50: #fff4ed;
+  --brand-100: #ffe6d4;
+  --brand-200: #ffc8a8;
+  --brand-300: #ffa270;
+  --brand-400: #ff7037;
+  --brand-500: #ff470b;
+  --brand-600: #f03006;
+  --brand-700: #c71f07;
+  --brand-800: #9e1a0e;
+  --brand-900: #7f190f;
+  --brand-950: #450805;
+
+  --ink: #0a0a0a;
+  --ink-text: #ffffff;
+  --ink-lead: #a1a1aa;
+
+  --button-primary: #de310b;
+  --button-primary-hover: #c71f07;
+  --button-secondary: #f4f4f5;
+  --button-secondary-hover: #ebebee;
+
+  --success: #137a40;
+  --success-bg: #e7f6ec;
+  --warning: #92580a;
+  --warning-bg: #fffbeb;
+  --danger: #be123c;
+  --danger-bg: #fff1f2;
+
+  --background: var(--surface-app);
+  --foreground: var(--text);
+  --card: var(--surface-panel);
+  --card-foreground: var(--text);
+  --popover: var(--bg);
+  --popover-foreground: var(--text);
+  --primary: var(--button-primary);
+  --primary-foreground: #ffffff;
+  --secondary: var(--button-secondary);
+  --secondary-foreground: var(--text-strong);
+  --muted: var(--bg-section);
+  --muted-foreground: var(--text-muted);
+  --accent: var(--bg-section);
+  --accent-foreground: var(--text-strong);
+  --destructive: var(--danger);
+  --border: var(--border-color);
+  --input: #868d92; /* form field borders: 3.37:1 on white, 3.12:1 on #F6F6F7, 3.09:1 on #F5F5F5 */
+  --ring: var(--brand-700);
+  --sidebar: var(--surface-sidebar);
+  --sidebar-foreground: var(--text);
+  --sidebar-border: var(--border-color);
+
+  /* Charts: clicks in brand 500 (3.4:1 on white, above the 3:1 for graphics), impressions in soft grey (3.2:1) */
+  --chart-1: var(--brand-500);
+  --chart-2: var(--text-soft);
+  --chart-grid: var(--border-soft);
+  --chart-axis: var(--text-muted);
+  /* App Store position lines: our app in the primary red, competitors in these, each at least 3:1 on white */
+  --series-1: #2563a8;
+  --series-2: #1f7a5c;
+  --series-3: #7a4fb0;
+  --series-4: #a3620a;
+  --series-5: #4b5563;
+  --series-6: #b42387;
+  /* Star ratings in charts, 1 red to 5 green, each at least 3:1 on white */
+  --rating-1: #c0262d;
+  --rating-2: #d4580f;
+  --rating-3: #b58105;
+  --rating-4: #5e9a2a;
+  --rating-5: #1f7a4c;
+
+  --shadow-1: 0 1px 2px rgba(15, 15, 15, 0.04);
+  --shadow-2: 0 1px 2px rgba(15, 15, 15, 0.04);
+  --shadow-3: 0 16px 32px rgba(15, 15, 15, 0.08);
+
+  /* Behind dialogs and the mobile menu: dark in both themes */
+  --overlay: #0a0a0a;
+}
+
+/*
+ * The dark theme: the same tokens with dark values. <html data-theme="dark"> is
+ * set before the first paint by the script in app/layout.tsx, from the choice in
+ * Settings > Appearance or, by default, the system setting. Text tokens keep at
+ * least 4.5:1 on the dark surfaces; chart, series and rating colours at least 3:1.
+ */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --surface-app: #0f1115;
+  --surface-sidebar: #14161b;
+  --surface-panel: #171a20;
+  --surface-inset: #1d2027;
+  --surface-hover: #22262e;
+  --surface-active: #2a2f38;
+
+  --bg: #171a20;
+  --bg-soft: #14161b;
+  --bg-section: #1d2027;
+  --text: #c9d1d9;
+  --text-strong: #f2f4f7;
+  --text-muted: #9aa4ae;
+  --text-soft: #737d87;
+  --text-faint: #4f5761;
+  --border-color: #2a2f38;
+  --border-soft: #22262e;
+  --line-strong: #3a404b;
+
+  /* Light tints become dark tints; the dark end of the scale becomes light, for text on those tints */
+  --brand-50: #2a1610;
+  --brand-100: #3a1d12;
+  --brand-200: #5a2a16;
+  --brand-300: #8a3a18;
+  --brand-400: #d9541f;
+  --brand-500: #ff5a1f;
+  --brand-600: #ff6a33;
+  --brand-700: #ff8a5b;
+  --brand-800: #ffb08f;
+  --brand-900: #ffd0b8;
+  --brand-950: #fff0e6;
+
+  --ink: #f2f4f7;
+  --ink-text: #0f1115;
+  --ink-lead: #737d87;
+
+  --button-primary: #e2400f;
+  --button-primary-hover: #f05a26;
+  --button-secondary: #22262e;
+  --button-secondary-hover: #2a2f38;
+
+  --success: #57c98a;
+  --success-bg: #10281b;
+  --warning: #e0a640;
+  --warning-bg: #2a2010;
+  --danger: #f2687d;
+  --danger-bg: #2d1218;
+
+  --input: #6b7480;
+
+  --series-1: #6aa7ea;
+  --series-2: #4fc39a;
+  --series-3: #b08de6;
+  --series-4: #e0a345;
+  --series-5: #9aa4ae;
+  --series-6: #e86bbf;
+  --rating-1: #ef5350;
+  --rating-2: #f2853a;
+  --rating-3: #e2b33c;
+  --rating-4: #8cc152;
+  --rating-5: #3fb37f;
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-3: 0 16px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* Small meta labels only (a line of dates and counts, a kicker above a number): mono uppercase. Never on a button. */
+@utility mono-label {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  font-synthesis: none;
+}
+
+/* Eyebrow labels: mono uppercase in brand 700, the only orange text. */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  font-synthesis: none;
+  color: var(--brand-700);
+}
+
+/* Text links: ink with a light 1px underline that turns orange on hover. Visited looks the same. */
+@utility text-link {
+  color: var(--text-strong);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--line-strong);
+  transition: text-decoration-color 150ms ease-out;
+
+  &:hover {
+    text-decoration-color: var(--brand-500);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  /* Light only: the app looks the same when the OS or browser is in dark mode. */
+  html {
+    @apply h-full font-sans;
+    color-scheme: light;
+  }
+  html[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply min-h-full bg-background text-foreground antialiased;
+    font-size: 14px;
+    line-height: 24px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--text-strong);
+  }
+
+  b,
+  strong {
+    font-weight: 600;
+  }
+
+  /* Geist Mono is loaded at 400 and 500 only; never let the browser fake another weight. */
+  .font-mono,
+  pre,
+  code {
+    font-synthesis: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-700);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--brand-100);
+    color: var(--text-strong);
+  }
+}
+
+@layer utilities {
+  /* Numbers, URLs, queries and code: mono in their own case, tabular figures. */
+  .font-data {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-synthesis: none;
+  }
+}
+
+/* Component classes sit below utilities, so a utility on the same element wins. */
+@layer components {
+  .panel {
+    @apply rounded-xl border border-border bg-card text-card-foreground;
+  }
+
+  .panel-muted {
+    @apply rounded-xl border border-border bg-surface-inset;
+  }
+
+  .panel-elevated {
+    @apply rounded-xl border border-border bg-card;
+    box-shadow: var(--shadow-3);
+  }
+
+  .rank-top3 {
+    color: var(--success);
+    background: var(--success-bg);
+  }
+
+  .rank-top10 {
+    color: var(--warning);
+    background: var(--warning-bg);
+  }
+
+  .rank-top20 {
+    color: var(--text-strong);
+    background: var(--bg-section);
+  }
+
+  .rank-deep {
+    color: var(--text-muted);
+    background: var(--bg-section);
+  }
+
+  .text-atom-tiny {
+    font-size: 11px;
+    line-height: 16px;
+  }
+  .text-atom-caption {
+    font-size: 12px;
+    line-height: 20px;
+  }
+  .text-atom-body {
+    font-size: 14px;
+    line-height: 24px;
+  }
+  .text-atom-subheader {
+    font-size: 17px;
+    line-height: 28px;
+    letter-spacing: -0.015em;
+  }
+  .text-atom-title {
+    font-size: 20px;
+    line-height: 28px;
+    letter-spacing: -0.015em;
+  }
+  .text-atom-heading {
+    font-size: 27px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .text-atom-display1 {
+    font-size: 32px;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+
+  .surface-inset {
+    @apply rounded-lg bg-surface-inset;
+  }
+}
+
+/* The scrollbar keeps its place, so a page that scrolls is as wide as one that does not. */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* Pages fade in on navigation (app/(dashboard)/template.tsx remounts them). */
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.animate-page-in {
+  animation: page-in 180ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-page-in {
+    animation: none;
+  }
+}
