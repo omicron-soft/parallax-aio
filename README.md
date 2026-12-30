@@ -138,6 +138,7 @@ The app talks to outside services only in these cases:
 | App Store (Apple's public Search API, lookup and reviews feed) | Every 10 minutes, for the queries and countries of each project that has the App Store on and no reading yet today; competitors' store pages and reviews once a day; on Keywords when you press Check | The project's queries, app IDs and countries | Switch the App Store off in the project's settings, or stop the collector |
 | Google Play app pages (`/store/apps/details` only) | Once a day per followed app and country, for projects with Google Play on | The package names and countries | Switch Google Play off in the project's settings, or stop the collector |
 | Store icons (`*.mzstatic.com`, `play-lh.googleusercontent.com`) through `/api/icons` | Once per icon, the first time a page shows it; then from disk | The icon URL | Nothing to turn off: the icons belong to apps already shown |
+| Your store consoles (App Store Connect API; Play Developer API and the Play Console's report bucket) | Only with keys the operator adds (`PARALLAX_ASC_*`, `PARALLAX_PLAY_*`, see [Store consoles](#store-consoles)); then once a day per project with our own app set. Apple's report files come from the download addresses Apple's API returns | Our own app's ID or package name; the keys sign each request | Leave the `PARALLAX_ASC_*` and `PARALLAX_PLAY_*` settings unset |
 | Google Play search (`/store/search`), in a headless browser, signed out | Off unless the collector runs with `PARALLAX_PLAY_SEARCH=1` and `PARALLAX_CHROME_PATH`; then once a day per followed query and country, an uneven pause of 8 to 20 s between searches. Google Play's robots.txt disallows these pages and Google's terms forbid automated access to them: turning it on is the operator's choice. A block or captcha page stops it until the next day; nothing tries to get around one | The queries and countries | Leave `PARALLAX_PLAY_SEARCH` unset |
 | App Store search hints | On Keywords, only when you press Suggest | The letters you typed and the country | Don't use Suggest |
 | Your OpenID Connect provider | When someone signs in | The usual OpenID Connect sign-in, from the browser and the server | Nothing to turn off: it is how people sign in |
@@ -146,7 +147,21 @@ The app talks to outside services only in these cases:
 
 Nothing else leaves your server. Alerts are shown in the app, sent to your webhook if you set one, and emailed through the operator's own SMTP server if you turn that on. Nothing goes through a Parallax service.
 
-The hosts behind these rows are `accounts.google.com`, `oauth2.googleapis.com`, `www.googleapis.com`, `searchconsole.googleapis.com`, `ssl.bing.com`, `api.dataforseo.com`, `suggestqueries.google.com`, `itunes.apple.com`, `search.itunes.apple.com`, `play.google.com`, `mzstatic.com`, `play-lh.googleusercontent.com` and `api.github.com`, plus the sites you crawl, the webhook URL you set yourself and the SMTP server the operator sets in `SMTP_HOST`. The list the tests check new code against is [`outbound-hosts.json`](outbound-hosts.json). Your Google profile picture, if you have one, is loaded by your browser from Google, not by the server.
+The hosts behind these rows are `accounts.google.com`, `oauth2.googleapis.com`, `www.googleapis.com`, `searchconsole.googleapis.com`, `ssl.bing.com`, `api.dataforseo.com`, `suggestqueries.google.com`, `itunes.apple.com`, `search.itunes.apple.com`, `play.google.com`, `mzstatic.com`, `play-lh.googleusercontent.com`, `api.appstoreconnect.apple.com`, `androidpublisher.googleapis.com`, `storage.googleapis.com` and `api.github.com`, plus the sites you crawl, the webhook URL you set yourself and the SMTP server the operator sets in `SMTP_HOST`. The list the tests check new code against is [`outbound-hosts.json`](outbound-hosts.json). Your Google profile picture, if you have one, is loaded by your browser from Google, not by the server.
+
+### Store consoles
+
+Your own app's real figures, beside the estimates: App Store impressions, product page views and first downloads by country and source (App Store Connect Analytics Reports), Google Play installs, uninstalls and store listing visitors and acquisitions by country (Play Console bulk reports), and reviews from both consoles. The collector reads them once a day, only for projects whose App Store ID or Google Play package is set, and only with keys you add to its settings:
+
+| Setting | What it is |
+|---|---|
+| `PARALLAX_ASC_ISSUER_ID`, `PARALLAX_ASC_KEY_ID`, `PARALLAX_ASC_PRIVATE_KEY` | An App Store Connect team key (Users and Access > Integrations). Analytics reports need the Admin role; the key's `.p8` text goes in `PARALLAX_ASC_PRIVATE_KEY` |
+| `PARALLAX_PLAY_SERVICE_ACCOUNT` | A Google Cloud service account's JSON key, invited in Play Console > Users and permissions with the account-wide permission *View app information and download bulk reports (read-only)*; the Google Play Android Developer API enabled in its project |
+| `PARALLAX_PLAY_REPORTS_BUCKET` | Optional: the bucket from Play Console > Download reports > Statistics > Copy Cloud Storage URI (`gs://pubsite_prod_…`). Without it, only reviews are read |
+
+Apple builds analytics reports only after an ongoing report request exists for the app. Create it once with `npm run console-request` in `collectors/app-store` (with the settings above), which prints what it is about to create and asks first. Apple stops a request nobody reads, which is why the collector reads it daily. The first figures arrive a day or two later, and a new service account may wait some hours before Google opens the report bucket to it.
+
+The collector never writes to a console. Keys stay in its settings and in memory: it never logs or stores them.
 
 ## Run on a server
 

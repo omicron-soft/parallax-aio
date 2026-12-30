@@ -7,6 +7,8 @@
 # (reviewers' names are kept only as a salted hash, src/competitors.js).
 # Optional: PARALLAX_LLM_URL, PARALLAX_LLM_KEY, PARALLAX_LLM_MODEL, PARALLAX_LLM_HOST for keyword ideas;
 # PARALLAX_PLAY_SEARCH, PARALLAX_CHROME_PATH, PARALLAX_BROWSER_PROFILE for Google Play search (README);
+# PARALLAX_ASC_ISSUER_ID, PARALLAX_ASC_KEY_ID, PARALLAX_ASC_PRIVATE_KEY, PARALLAX_PLAY_SERVICE_ACCOUNT,
+# PARALLAX_PLAY_REPORTS_BUCKET for our own apps' console figures and reviews (README, Store consoles);
 # PARALLAX_COLLECTOR_CONFIG, default ~/.config/parallax/app-store.json.
 set -euo pipefail
 ENV_FILE="${PARALLAX_ENV:-$HOME/.config/parallax/collector.env}"

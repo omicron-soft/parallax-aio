@@ -9,7 +9,8 @@
   "scripts": {
     "collect": "node src/cli.js collect",
     "report": "node src/cli.js report",
-    "test": "node --test"
+    "test": "node --test",
+    "console-request": "node src/console-request.js"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.4",

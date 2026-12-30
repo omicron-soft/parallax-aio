@@ -3,9 +3,10 @@ const TONE = {
   difficulty: "var(--rating-1)",
   opportunity: "var(--rating-5)",
   visibility: "var(--series-3)",
+  conversion: "var(--series-2)",
 } as const;
 
-const LABEL = { popularity: "Popularity", difficulty: "Difficulty", opportunity: "Opportunity", visibility: "Visibility", rating: "Rating" } as const;
+const LABEL = { popularity: "Popularity", difficulty: "Difficulty", opportunity: "Opportunity", visibility: "Visibility", conversion: "Conversion", rating: "Rating" } as const;
 
 const SIZE = 34;
 const STROKE = 3.5;
@@ -43,4 +44,11 @@ export function RatingRing({ value }: { value: number | null }) {
   if (value === null || value <= 0) return <Missing label={LABEL.rating} />;
   const step = value >= 4.5 ? 5 : value >= 4 ? 4 : value >= 3 ? 3 : value >= 2 ? 2 : 1;
   return <Ring fill={(value / 5) * 100} colour={`var(--rating-${step})`} text={value.toFixed(1)} title={`Rating ${value.toFixed(2)} of 5`} />;
+}
+
+/** A share in percent as a ring filled to it; one decimal under 10 %. A dash when unknown. */
+export function ShareRing({ value, title }: { value: number | null; title: string }) {
+  if (value === null) return <Missing label={title} />;
+  const text = value < 10 ? value.toFixed(1) : String(Math.round(value));
+  return <Ring fill={value} colour={TONE.conversion} text={text} title={`${title}: ${value.toFixed(1)} %`} />;
 }

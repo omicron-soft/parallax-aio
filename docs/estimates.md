@@ -10,3 +10,5 @@ installs a day ≈ searches a day × share of searchers who tap the app at its p
 - **Install share** after the tap, per store, and the range shown around each estimate.
 
 Every number is in Settings → Install estimate, stored in the database; the code ships only starting values ([`lib/estimate/model.ts`](../lib/estimate/model.ts)). Calibrate them with your own app's console data. Each estimate shows how it was made on hover.
+
+**Calibrate with the console.** With App Store Connect connected (README, Store consoles), the App Store Funnel shows, per country, our app's downloads from App Store search a day against the installs the model gives it over the queries we follow, and suggests the country's searches a day at popularity 100 that would make them meet. You apply a suggestion by hand, after a confirmation that says what changes. It leans high, because people also find the app by queries Parallax does not follow. Google Play is not calibrated yet: its search installs need the bulk report broken down by traffic source.

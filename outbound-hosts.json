@@ -13,7 +13,10 @@
     "search.itunes.apple.com": "App Store search hints on Keywords, only when someone presses Suggest",
     "play.google.com": "Google Play public app detail pages (the collector), once a day per followed app and country, for projects with Google Play on",
     "mzstatic.com": "App Store icons (is*-ssl.mzstatic.com), fetched once per icon by /api/icons and kept on disk, so the browser does not fetch Apple's CDN",
-    "play-lh.googleusercontent.com": "Google Play icons, fetched once per icon by /api/icons and kept on disk, so the browser does not fetch Google's CDN"
+    "play-lh.googleusercontent.com": "Google Play icons, fetched once per icon by /api/icons and kept on disk, so the browser does not fetch Google's CDN",
+    "api.appstoreconnect.apple.com": "App Store Connect API, only with the operator's own key (the collector): our app's analytics reports and reviews",
+    "androidpublisher.googleapis.com": "Google Play Developer API, only with the operator's own service account (the collector): our app's reviews",
+    "storage.googleapis.com": "The Play Console's bulk report bucket, only with the operator's own service account (the collector): our app's installs and store listing figures"
   },
   "notRequested": {
     "github.com": {

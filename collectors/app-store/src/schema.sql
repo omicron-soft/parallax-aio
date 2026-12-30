@@ -317,3 +317,49 @@ CREATE TABLE IF NOT EXISTS parallax.app_pair (
   PRIMARY KEY (subject, app_store_id),
   UNIQUE (subject, play_package)
 );
+
+-- ============ Store consoles: our own apps' real figures (App Store Connect, Play Console) ============
+
+-- Daily figures per app, country and source, as the consoles report them. A newer report replaces
+-- the days it covers (Apple restates late days; Google rewrites the month's file every day).
+CREATE TABLE IF NOT EXISTS parallax.console_metric (
+  store      text NOT NULL CHECK (store IN ('app-store', 'google-play')),
+  app        text NOT NULL,
+  day        date NOT NULL,
+  country    text NOT NULL,
+  source     text NOT NULL DEFAULT '',
+  metric     text NOT NULL CHECK (metric IN ('impressions', 'page_views', 'downloads', 'redownloads',
+                                             'installs', 'uninstalls', 'listing_visitors', 'listing_acquisitions')),
+  value      bigint NOT NULL,
+  report     text NOT NULL,
+  fetched_at timestamptz NOT NULL,
+  PRIMARY KEY (store, app, day, country, source, metric)
+);
+
+-- Report files already read: Apple's report instances by id, Google's objects by name and generation.
+CREATE TABLE IF NOT EXISTS parallax.console_file (
+  store   text NOT NULL,
+  app     text NOT NULL,
+  file    text NOT NULL,
+  version text NOT NULL,
+  read_at timestamptz NOT NULL,
+  PRIMARY KEY (store, app, file)
+);
+
+-- Reviews of our own apps from the consoles: every territory (Apple), reviews with text (Google).
+CREATE TABLE IF NOT EXISTS parallax.console_review (
+  store        text NOT NULL CHECK (store IN ('app-store', 'google-play')),
+  app          text NOT NULL,
+  review_id    text NOT NULL,
+  country      text,
+  language     text,
+  rating       smallint NOT NULL CHECK (rating BETWEEN 1 AND 5),
+  title        text,
+  body         text,
+  version      text,
+  author_hash  text,
+  published_at timestamptz NOT NULL,
+  first_seen   timestamptz NOT NULL,
+  PRIMARY KEY (store, app, review_id)
+);
+CREATE INDEX IF NOT EXISTS console_review_app ON parallax.console_review (store, app, published_at DESC);

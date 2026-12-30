@@ -7,6 +7,7 @@ import { collectPlay, syncPlayWatchlist } from './google-play.js';
 import { collectPlaySearch, openBrowser, playSearchDue } from './play-search.js';
 import { appStorePlans, googlePlayProjects, markRun, ranToday, seedFromConfig } from './plan.js';
 import { report } from './report.js';
+import { collectConsoles } from './console/index.js';
 
 const command = process.argv[2];
 if (!['collect', 'report'].includes(command)) {
@@ -130,6 +131,10 @@ try {
         await browser?.close();
       }
     }
+  }
+  // Our own apps' real figures and reviews from App Store Connect and the Play Console, where keys are set.
+  if (command === 'collect') {
+    failed += await collectConsoles(db, { appStore: plans, googlePlay: await googlePlayProjects(db) }, { log: console.log });
   }
   if (!plans.length) console.log('No project has the App Store switched on.');
   if (failed) process.exitCode = 1;

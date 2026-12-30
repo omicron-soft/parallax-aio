@@ -55,10 +55,10 @@ export function LinkSegments({
 }
 
 export type StoreKey = "app-store" | "google-play";
-export type StoreView = "positions" | "keywords" | "performance" | "competitors";
+export type StoreView = "positions" | "keywords" | "performance" | "competitors" | "funnel";
 
 const STORE_LABEL: Record<StoreKey, string> = { "app-store": "App Store", "google-play": "Google Play" };
-const VIEW_LABEL: Record<StoreView, string> = { positions: "Positions", keywords: "Keywords", performance: "Performance", competitors: "Competitors" };
+const VIEW_LABEL: Record<StoreView, string> = { positions: "Positions", keywords: "Keywords", performance: "Performance", competitors: "Competitors", funnel: "Funnel" };
 
 /** Where a view of a store lives. Keywords is one list for the project; it remembers the store for the way back. */
 export function storeViewHref(subject: string, store: StoreKey, view: StoreView, country: string): string {
@@ -69,7 +69,7 @@ export function storeViewHref(subject: string, store: StoreKey, view: StoreView,
 
 /**
  * The top bar of the store views: App Store / Google Play (the stores switched on for the
- * project); then Positions, Keywords, Performance, Competitors; then the countries.
+ * project); then Positions, Keywords, Performance, Competitors, Funnel; then the countries.
  * Switching the store keeps the view and the country.
  */
 export function StoreNav({
